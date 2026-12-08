@@ -470,9 +470,13 @@ const unwrap = (el: HTMLElement) => {
 export const stripPtag = (html: string) => {
   const div = document.createElement('div');
   div.innerHTML = html;
-  const ps = div.querySelectorAll('li > p');
-  [].forEach.call(ps, (p: HTMLElement) => {
-    unwrap(p);
+  const lis = div.querySelectorAll('li');
+  [].forEach.call(lis, (li: HTMLElement) => {
+    // a list item with several paragraphs needs them to stay separate
+    const ps = [].filter.call(li.children, (child: HTMLElement) => child.tagName === 'P');
+    if (ps.length === 1) {
+      unwrap(ps[0]);
+    }
   })
   return div.innerHTML;
 }
