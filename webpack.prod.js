@@ -55,6 +55,17 @@ const standaloneConfig = merge(common, {
   },
 });
 
+// ProseMirror は利用側と同じコピーを使わせる。エントリーごとに埋め込むと、
+// pm/* と本体で別クラスになり、利用側が pm/* から作ったオブジェクトが instanceof を通らない。
+// standaloneConfig は <script> 直読み用で利用側に node_modules が無いため、埋め込んだままにする。
+const sharedExternals = [
+  {
+    react: 'react',
+    'react-dom': 'react-dom',
+  },
+  /^prosemirror-/,
+];
+
 const defaultExportConfig = merge(common, {
   mode: 'production',
   optimization: {
@@ -110,10 +121,7 @@ const defaultExportConfig = merge(common, {
     },
     globalObject: 'this',
   },
-  externals: {
-    react: 'react',
-    'react-dom': 'react-dom',
-  },
+  externals: sharedExternals,
 });
 
 const namedExportConfig = merge(common, {
@@ -145,10 +153,7 @@ const namedExportConfig = merge(common, {
     filename: (data) => `${data.chunk.name.toLowerCase()}.js`,
     globalObject: 'this',
   },
-  externals: {
-    react: 'react',
-    'react-dom': 'react-dom',
-  },
+  externals: sharedExternals,
 });
 
 module.exports = [standaloneConfig, defaultExportConfig, namedExportConfig];

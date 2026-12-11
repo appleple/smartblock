@@ -1,6 +1,6 @@
 {
   "name": "smartblock",
-  "version": "1.4.9",
+  "version": "1.4.10",
   "description": "intuitive block based wysiwyg editor",
   "browserslist": [
     "defaults",
